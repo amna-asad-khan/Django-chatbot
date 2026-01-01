@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block styles %}
+<style>
+/* From Uiverse.io by mi-series – adapted for Django */
+
+body {
+  background: #f4f1ee;
+}
+
+/* Center container */
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main card */
+.form_area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #EDDCD9;
+  padding: 30px 35px;
+  border: 2px solid #264143;
+  border-radius: 20px;
+  box-shadow: 3px 4px 0px 1px #E99F4C;
+}
+
+/* Title */
+.title {
+  color: #264143;
+  font-weight: 900;
+  font-size: 1.6em;
+  margin-bottom: 15px;
+}
+
+/* Error alert */
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Groups */
+.form_group {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+  margin: 10px 0;
+}
+
+/* Labels */
+.sub_title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #264143;
+}
+
+/* Inputs */
+.form_style {
+  outline: none;
+  border: 2px solid #264143;
+  box-shadow: 3px 4px 0px 1px #E99F4C;
+  width: 290px;
+  padding: 12px 10px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.form_style:focus {
+  transform: translateY(3px);
+  box-shadow: 1px 2px 0px 0px #E99F4C;
+}
+
+/* Button */
+.btn {
+  padding: 14px;
+  margin-top: 20px;
+  width: 290px;
+  font-size: 15px;
+  background: #DE5499;
+  border-radius: 10px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px 0px #E99F4C;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+/* Links */
+.link {
+  font-weight: 800;
+  color: #264143;
+  text-decoration: none;
+}
+
+.login-text {
+  margin-top: 10px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="register-container">
+  <div class="form_area">
+
+    <p class="title">SIGN UP</p>
+
+    {% if error_message %}
+      <div class="alert-danger">{{ error_message }}</div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="form_group">
+        <label class="sub_title" for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form_style"
+          placeholder="Enter username"
+          required>
+      </div>
+
+      <div class="form_group">
+        <label class="sub_title" for="email">Email</label>
+        <input
+          type="text"
+          id="email"
+          name="email"
+          class="form_style"
+          placeholder="Enter email"
+          required>
+      </div>
+
+      <div class="form_group">
+        <label class="sub_title" for="password1">Password</label>
+        <input
+          type="password"
+          id="password1"
+          name="password1"
+          class="form_style"
+          placeholder="Enter password"
+          required>
+      </div>
+
+      <div class="form_group">
+        <label class="sub_title" for="password2">Confirm Password</label>
+        <input
+          type="password"
+          id="password2"
+          name="password2"
+          class="form_style"
+          placeholder="Confirm password"
+          required>
+      </div>
+
+      <button type="submit" class="btn">SIGN UP</button>
+
+      <p class="login-text">
+        Have an account?
+        <a href="{% url 'login' %}" class="link">Login Here!</a>
+      </p>
+
+    </form>
+  </div>
+</div>
+{% endblock %}
